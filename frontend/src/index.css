@@ -40,3 +40,20 @@ h1 { margin: 0 0 16px 0; font-size: 24px; }
 .form-row input, .form-row select, .form-row textarea { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
 .form-actions { display: flex; gap: 8px; margin-top: 12px; }
 .error { color: #a50010; background: #ffe5e5; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border-left: 4px solid #0066cc; }
+.stat-label { font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.stat-value { font-size: 32px; font-weight: 700; }
+.stat-open { border-left-color: #d70015; }
+.stat-pass { border-left-color: #1a6b1a; }
+.stat-fail { border-left-color: #a50010; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; align-items: center; }
+.inline-form input, .inline-form select { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+.inline-form input[name="executedBy"] { flex: 0 0 150px; }
+.inline-form input[name="notes"] { flex: 1 1 200px; }
+.badge-pass { background: #d6f5d6; color: #1a6b1a; }
+.badge-fail { background: #ffe5e5; color: #a50010; }
+.badge-blocked { background: #f0f0f0; color: #666; }
+.badge-critical { background: #a50010; color: white; }
+h2 { margin-top: 28px; font-size: 18px; }
