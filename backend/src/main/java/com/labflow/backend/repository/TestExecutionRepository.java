@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface TestExecutionRepository extends JpaRepository<TestExecution, Long> {
     List<TestExecution> findByTestCaseIdOrderByExecutedAtDesc(Long testCaseId);
+    long countByStatus(TestExecution.Status status);
 }

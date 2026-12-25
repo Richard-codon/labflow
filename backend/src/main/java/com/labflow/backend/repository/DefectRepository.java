@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface DefectRepository extends JpaRepository<Defect, Long> {
     List<Defect> findByStatus(Defect.Status status);
+    long countByStatus(Defect.Status status);
 }
