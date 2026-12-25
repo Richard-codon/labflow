@@ -1,21 +1,22 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import NavBar from './components/NavBar';
+import TestCasesPage from './pages/TestCasesPage';
+import TestCaseFormPage from './pages/TestCaseFormPage';
 
 function App() {
-  const [message, setMessage] = useState('loading...')
-
-  useEffect(() => {
-    fetch('/api/hello')
-      .then(r => r.json())
-      .then(d => setMessage(d.message))
-      .catch(e => setMessage('Error: ' + e.message))
-  }, [])
-
   return (
-    <div>
-      <h1>LabFlow</h1>
-      <p>{message}</p>
-    </div>
-  )
+    <BrowserRouter>
+      <NavBar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Navigate to="/testcases" replace />} />
+          <Route path="/testcases" element={<TestCasesPage />} />
+          <Route path="/testcases/new" element={<TestCaseFormPage />} />
+          <Route path="/testcases/:id/edit" element={<TestCaseFormPage />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
