@@ -7,6 +7,7 @@ import com.labflow.backend.service.TestExecutionService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +38,33 @@ public class TestExecutionController {
         return testCaseId != null
                 ? executionService.findByTestCase(testCaseId)
                 : executionService.findAll();
+    }
+
+    @GetMapping(value = "/export", produces = "text/csv")
+    public ResponseEntity<String> exportCsv() {
+        List<TestExecution> executions = executionService.findAll();
+        StringBuilder sb = new StringBuilder();
+        sb.append("id,test_case_code,test_case_title,status,executed_by,executed_at,notes\n");
+        for (TestExecution ex : executions) {
+            sb.append(ex.getId()).append(',');
+            sb.append(escapeCsv(ex.getTestCase().getCode())).append(',');
+            sb.append(escapeCsv(ex.getTestCase().getTitle())).append(',');
+            sb.append(ex.getStatus()).append(',');
+            sb.append(escapeCsv(ex.getExecutedBy())).append(',');
+            sb.append(ex.getExecutedAt()).append(',');
+            sb.append(escapeCsv(ex.getNotes())).append('\n');
+        }
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"executions.csv\"")
+                .body(sb.toString());
+    }
+
+    private String escapeCsv(String value) {
+        if (value == null) return "";
+        if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
     }
 
     @PostMapping
