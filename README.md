@@ -17,7 +17,8 @@ While working as a test technician in a medical device lab, I saw test work trac
 All data is fictional. Nothing from any real device, procedure, or customer appears here.
 
 ## Architecture
-Browser (React + Vite) ──▶ /api/* ──▶ Spring Boot (:8080)
+
+Browser (React + Vite) ──▶ /api/\* ──▶ Spring Boot (:8080)
 │
 ├─ Controller (HTTP → Java)
 ├─ Service (business rules)
@@ -87,3 +88,6 @@ CI: GitHub Actions running mvn test and npm run build on every push.
 Auth: Spring Security with a simple login.
 
 Pagination and search on the lists.
+
+**Live demo:** https://frontend-production-289903b2.up.railway.app
+```
